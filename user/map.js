@@ -52,7 +52,9 @@ const LAYER_ICON_CONFIG = {
     elevator: { color: "#1C2023", label: "Elevator" },
     accessible_restroom: { color: "#1C2023", label: "Accessible restroom" },
     ada_route: { color: "#003F87", label: "Accessible route" },
-    functional_route: { color: "#F97316", label: "Functionally accessible route" }
+    functional_route: { color: "#F97316", label: "Functionally accessible route" },
+    surveyed_door: { color: "#0F766E", label: "Surveyed door / restroom" },
+    gender_neutral_restroom: { color: "#BE185D", label: "Gender-neutral restroom (not accessible)" }
 };
 
 // WWU's export has ONE point per route, not the full path, so these are drawn smaller
@@ -166,6 +168,16 @@ function generateCirclePoints(center, radiusMeters, numPoints = 64) {
 }
 
 // Main Google Maps Initialization (Called by Google Maps API script tag callback)
+// Only one popup open at a time: opening any pin / building / feature / report popup
+// closes the one that was open before. Clicking empty map space closes it too.
+let currentOpenInfoWindow = null;
+function openInfoWindowExclusive(infoWindow, anchor) {
+    if (currentOpenInfoWindow && currentOpenInfoWindow !== infoWindow) currentOpenInfoWindow.close();
+    if (anchor) infoWindow.open({ anchor: anchor, map: mainMapInstance });
+    else infoWindow.open({ map: mainMapInstance }); // position already set (e.g. polygon click)
+    currentOpenInfoWindow = infoWindow;
+}
+
 async function initMap() {
     const restrictionBounds = buildRestrictionBounds(
         WWU_CAMPUS_CENTER,
@@ -199,6 +211,14 @@ async function initMap() {
     // (street-view-notice.js; skipped quietly if that file is missing)
     if (typeof initStreetViewNotice === "function") initStreetViewNotice(mainMapInstance);
     if (typeof initStreetViewButton === "function") initStreetViewButton(mainMapInstance);
+    if (typeof initConstructionZones === "function") initConstructionZones(mainMapInstance, openInfoWindowExclusive);
+    mainMapInstance.addListener("click", () => { if (currentOpenInfoWindow) { currentOpenInfoWindow.close(); currentOpenInfoWindow = null; } });
+    // Links from the text list view (list-view.html) open the map centered on a feature
+    try {
+        const q = new URLSearchParams(location.search);
+        const la = parseFloat(q.get("lat")), lo = parseFloat(q.get("lng")), z = parseInt(q.get("z"), 10);
+        if (isFinite(la) && isFinite(lo)) { mainMapInstance.setCenter({ lat: la, lng: lo }); mainMapInstance.setZoom(isFinite(z) ? z : 19); }
+    } catch (e) {}
     wireUpLayerToggles();
     populateFilterDropdowns(); // fills the Category / Severity lists (this call was missing, so the filters had nothing to pick)
     wireUpSearchAndFilters();
@@ -208,7 +228,10 @@ async function initMap() {
 // Marker artwork lives in map-icons.js. Markers are created hidden; refreshFeatureVisibility()
 // decides which ones show, based on the layer checkboxes and the current zoom level.
 function renderAccessibilityFeatures() {
-    const features = (typeof ACCESSIBILITY_FEATURES !== "undefined") ? ACCESSIBILITY_FEATURES : [];
+    // WWU's campus map points, plus the student door/restroom survey (door-survey-data.js; optional file)
+    const features = (typeof ACCESSIBILITY_FEATURES !== "undefined" ? ACCESSIBILITY_FEATURES : [])
+        .concat(typeof DOOR_SURVEY_FEATURES !== "undefined" ? DOOR_SURVEY_FEATURES : [])
+        .filter(f => !ROUTE_LAYER_TYPES.includes(f.type)); // route points are hidden for now (single dots with no details)
     if (features.length === 0) {
         console.warn("No accessibility features loaded — is accessibility-data.js included before map.js?");
     }
@@ -265,6 +288,12 @@ function renderAccessibilityFeatures() {
             const descriptionLine = feature.description
                 ? `<p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.4;">${escapeHtml(feature.description)}</p>`
                 : "";
+            // Measurements from the door survey: a small label/value list
+            const detailsList = (feature.details && feature.details.length)
+                ? `<table style="margin-top: 6px; border-collapse: collapse; font-size: 12px; color: #334155;">` +
+                  feature.details.map(d => `<tr><td style="padding: 2px 10px 2px 0; color: #64748b;">${escapeHtml(d[0])}</td><td style="padding: 2px 0; font-weight: 600;">${escapeHtml(d[1])}</td></tr>`).join("") +
+                  `</table><p style="margin: 8px 0 0 0; font-size: 11px; color: #64748b; font-style: italic;">Measured by WWU students in a 2026 survey. Things change, so check Recent Reports for current issues.</p>`
+                : "";
             const routeNote = isRoute
                 ? `<p style="margin: 6px 0 0 0; font-size: 11px; color: #64748b; font-style: italic;">This marks one point along the route — the full path isn't in the data yet.</p>`
                 : "";
@@ -273,16 +302,17 @@ function renderAccessibilityFeatures() {
                 : "";
 
             featureInfoWindow.setContent(`
-                <div style="font-family: sans-serif; padding: 4px; max-width: 240px;">
+                <div style="font-family: sans-serif; padding: 4px; max-width: 270px;">
                     <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #475569;">
                         <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: ${config.color}; margin-right: 6px;"></span>${escapeHtml(config.label)}
                     </div>
                     <h4 style="margin: 4px 0; font-size: 14px; color: #0f172a;">${escapeHtml(feature.title)}</h4>
                     ${buildingLine}
                     ${descriptionLine}
+                    ${detailsList}
                     ${routeNote}${flagNote}\n                </div>
             `);
-            featureInfoWindow.open({ anchor: marker, map: mainMapInstance });
+            openInfoWindowExclusive(featureInfoWindow, marker);
         });
 
         accessibilityMarkers.push(entry);
@@ -290,7 +320,7 @@ function renderAccessibilityFeatures() {
 
     const sourceNote = document.getElementById("layers-source-note");
     if (sourceNote && typeof ACCESSIBILITY_DATA_SOURCE !== "undefined") {
-        sourceNote.textContent = `Zoom in to see these on the map. Source: ${ACCESSIBILITY_DATA_SOURCE}. Route layers show one point per route; full paths aren't available yet.`;
+        sourceNote.textContent = `Zoom in to see these on the map. Source: ${ACCESSIBILITY_DATA_SOURCE}${typeof DOOR_SURVEY_SOURCE !== "undefined" ? "; door details: " + DOOR_SURVEY_SOURCE : ""}. Route layers show one point per route; full paths aren't available yet.`;
     }
 
     createZoomHint();
@@ -451,18 +481,22 @@ function renderBuildingMarkers() {
             ? wwuBuildBuildingInfoHtml(bName)
             : "";
 
+        // Floor plan + library links (floor-plans.js; the typeof check keeps the map working if that file is missing)
+        const floorPlanHtml = (typeof wwuFloorPlanLinksHtml === "function") ? wwuFloorPlanLinksHtml(bName) : "";
+
         const infoWindow = new google.maps.InfoWindow({
             content: wwuInfoHtml
-                ? `<div style="font-family: sans-serif; padding: 4px; max-width: 260px;">${wwuInfoHtml}</div>`
+                ? `<div style="font-family: sans-serif; padding: 4px; max-width: 260px;">${wwuInfoHtml}${floorPlanHtml}</div>`
                 : `
                 <div style="font-family: sans-serif; padding: 4px; max-width: 240px;">
                     <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">${escapeHtml(bName)}</h4>
                     ${adaContent}
+                    ${floorPlanHtml}
                 </div>
             `
         });
 
-        marker.addListener("click", () => infoWindow.open({ anchor: marker, map: mainMapInstance }));
+        marker.addListener("click", () => openInfoWindowExclusive(infoWindow, marker));
 
         buildingMarkers.push(marker);
     });
@@ -621,7 +655,7 @@ async function loadCampusReports() {
         });
 
         marker.addListener("click", () => {
-            infoWindow.open({ anchor: marker, map: mainMapInstance });
+            openInfoWindowExclusive(infoWindow, marker);
         });
 
         let cardEl = null;
@@ -655,7 +689,7 @@ async function loadCampusReports() {
             card.addEventListener("click", () => {
                 mainMapInstance.panTo(reportLocation);
                 mainMapInstance.setZoom(18);
-                infoWindow.open({ anchor: marker, map: mainMapInstance });
+                openInfoWindowExclusive(infoWindow, marker);
             });
 
             feedContainer.appendChild(card);

@@ -13,6 +13,8 @@ const FEATURE_MARKER_STYLE = {
     accessible_entrance: { shape: "pin",   color: "#6D3FB2", glyph: "wheelchair" }, // purple
     accessible_parking:  { shape: "pin",   color: "#1E63C8", glyph: "parking" },    // blue
     accessible_restroom: { shape: "pin",   color: "#1C2023", glyph: "restroom" },   // near-black
+    surveyed_door:       { shape: "pin",   color: "#0F766E", glyph: "restroom" },   // teal
+    gender_neutral_restroom: { shape: "pin", color: "#BE185D", glyph: "restroom" }, // magenta
     elevator:            { shape: "badge", color: "#1C2023", glyph: "elevator" }    // white badge, dark ring
 };
 
@@ -24,6 +26,8 @@ const FEATURE_MIN_ZOOM = {
     accessible_restroom: 17,
     elevator: 17,
     accessible_entrance: 18,   // there are 75 of these, so they wait until you're closer
+    surveyed_door: 18,
+    gender_neutral_restroom: 17,
     ada_route: 17,
     functional_route: 17
 };

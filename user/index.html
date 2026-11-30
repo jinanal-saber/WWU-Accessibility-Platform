@@ -8,12 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=20261129b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="nav-more.css?v=20261129l">
 </head>
 <body>
 
@@ -24,12 +25,13 @@
             <i class="fa-solid fa-bars"></i>
         </button>
         <nav class="nav-left" id="nav-left" aria-label="Primary">
-            <a href="index.html" class="nav-btn active" aria-current="page">Home</a>
             <a href="map.html" class="nav-btn">Map</a>
-            <a href="reports.html" class="nav-btn">Recent Reports</a>
             <a href="make_report.html" class="nav-btn" id="report-issue-nav-btn">Report Issue</a>
             <a href="subscribe.html" class="nav-btn">Get Notified</a>
-            
+            <a href="reports.html" class="nav-btn">Recent Reports</a>
+            <a href="index.html" class="nav-btn nav-mobile-only active" aria-current="page">Home</a>
+            <a href="floor-plans.html" class="nav-btn nav-mobile-only">Floor Plans</a>
+            <a href="list-view.html" class="nav-btn nav-mobile-only">List View</a>
         </nav>
         
         <div class="nav-center">
@@ -37,7 +39,15 @@
         </div>
         
         <div class="nav-right">
-            <a href="../Admin/admin.html" class="nav-btn-admin"><i class="fa-solid fa-lock"></i> Admin Login</a>
+            <details class="nav-more" id="nav-more">
+                <summary><i class="fa-solid fa-ellipsis" aria-hidden="true"></i> More</summary>
+                <div class="nav-more-menu">
+                    <a href="index.html" class="active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
+                    <a href="floor-plans.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Floor Plans</a>
+                    <a href="list-view.html"><i class="fa-solid fa-list" aria-hidden="true"></i> List View</a>
+                    <a href="../Admin/admin.html"><i class="fa-solid fa-lock" aria-hidden="true"></i> Admin Login</a>
+                </div>
+            </details>
         </div>
     </header>
 
@@ -104,7 +114,90 @@
 
     </div>
 </section>
-    <script src="mobile-nav.js"></script>
+<section class="info-section resources-section" id="resources" aria-labelledby="resources-heading">
+    <h2 id="resources-heading">WWU ACCESSIBILITY RESOURCES</h2>
+    <p class="resources-intro">Official WWU services and tools that can help with accessibility on campus. These links lead to WWU's own websites, which are the best source for current details.</p>
+    <div class="resource-groups">
+        <div class="resource-group">
+            <h3>Get support</h3>
+            <ul class="resource-list">
+            <li class="resource-card">
+                <a href="https://disability.wwu.edu/" target="_blank" rel="noopener noreferrer">Disability Access Center (DAC)<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Request accommodations for classes, housing and programs. Wilson Library 170, 360-650-3083.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://mss.wwu.edu/sairc/disability-outreach-center" target="_blank" rel="noopener noreferrer">Disability Outreach Center<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Student-led support and community for students with disabilities and allies.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://housing.wwu.edu/disability-accommodation" target="_blank" rel="noopener noreferrer">Housing accommodations<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>University Residences' page on disability accommodations in on-campus housing.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://atus.wwu.edu" target="_blank" rel="noopener noreferrer">Academic Technology and User Services<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Help making technology and digital content accessible.</p>
+            </li>
+            </ul>
+        </div>
+        <div class="resource-group">
+            <h3>Getting around</h3>
+            <ul class="resource-list">
+            <li class="resource-card">
+                <a href="https://map.wwu.edu/?id=2303" target="_blank" rel="noopener noreferrer">WWU's official campus map<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Open the Layer Selector and choose Accessibility to see official accessible features.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://fdo.wwu.edu/campus-floor-plans" target="_blank" rel="noopener noreferrer">Campus floor plans<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Building floor plans from Facilities Development &amp; Operations. Also available on our Floor Plans page.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://library.wwu.edu/main-library-haggard-wilson" target="_blank" rel="noopener noreferrer">Library virtual tour<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Interactive virtual tour of Wilson Library and Haggard Hall, with audio and text versions on the library's Accessible Tours page.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://findaspace.wwu.edu/" target="_blank" rel="noopener noreferrer">Library: Find a Space<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Detailed maps, photos and directions for study spaces in Wilson Library and Haggard Hall.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://youvisit.com/tour/ada/wwu/143191" target="_blank" rel="noopener noreferrer">Campus virtual tour (accessible version)<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>A walking tour of campus from WWU Admissions, with audio, transcripts and extra accessibility features.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://fdo.wwu.edu/gender-neutral-facilities" target="_blank" rel="noopener noreferrer">Gender-neutral facilities<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Where WWU has gender-neutral restrooms, including accessible ones.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://transportation.wwu.edu/" target="_blank" rel="noopener noreferrer">Transportation Services<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>Parking information and maps, including accessible and visitor parking.</p>
+            </li>
+            </ul>
+        </div>
+        <div class="resource-group">
+            <h3>Report and stay safe</h3>
+            <ul class="resource-list">
+            <li class="resource-card">
+                <a href="https://fdo.wwu.edu/" target="_blank" rel="noopener noreferrer">Facilities repair requests (Fixit)<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>For broken doors, elevators or other building problems, email or text fixit@wwu.edu or call 360-650-3420.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://emergency.wwu.edu/" target="_blank" rel="noopener noreferrer">Emergency and weather information<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>WWU alerts and weather updates. In an emergency, call 911.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://www.wwu.edu/commitment-accessibility" target="_blank" rel="noopener noreferrer">WWU Accessibility Notice<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>WWU's statement about its commitment to accessibility.</p>
+            </li>
+            <li class="resource-card">
+                <a href="https://storymaps.arcgis.com/stories/ee457e18be724ba194ba2ea55e0e84bc" target="_blank" rel="noopener noreferrer">Accessibility in Western's Campus<span class="sr-only"> (opens in a new tab)</span></a>
+                <p>A student project documenting accessible restrooms and doors in several buildings.</p>
+            </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+    <script src="accessibility-settings.js?v=20261129e"></script>
+    <script src="mobile-nav.js?v=20261129h"></script>
     <script src="chat-assistant.js?v=20261008b"></script>
 </body>
 </html>

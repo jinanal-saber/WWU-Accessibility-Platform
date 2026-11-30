@@ -2,8 +2,8 @@
 // provided by WWU IT. Do not hand-edit — ask for a regenerated file when WWU sends an updated export.
 //
 // Left out on purpose: points WWU marks hidden on its own map, points far from campus (e.g. Shannon Point,
-// Lakewood, Lincoln Creek Park & Ride), and gender-neutral restrooms not tagged as accessible.
-const ACCESSIBILITY_DATA_SOURCE = "WWU campus map data, exported Sep 25, 2026";
+// Lakewood, Lincoln Creek Park & Ride), and the "40% Opacity" test point. Placeholder text was tidied by hand.
+const ACCESSIBILITY_DATA_SOURCE = "WWU campus map data, exported Sep 25, 2026 (edits mostly Mar-Jun 2026; not re-verified on site)";
 const ACCESSIBILITY_FEATURES = [
   {"type": "accessible_entrance", "title": "Accessible Entrance (NH)", "description": "", "lat": 48.740124, "lng": -122.483902},
   {"type": "accessible_entrance", "title": "Accessible Entrance (EH)", "description": "", "lat": 48.73914, "lng": -122.483688, "building": "Edens Hall"},
@@ -135,7 +135,7 @@ const ACCESSIBILITY_FEATURES = [
   {"type": "ada_route", "title": "Accessible Route (21st St)", "description": "", "lat": 48.733944, "lng": -122.487816},
   {"type": "ada_route", "title": "Accessible Route (Interdisciplinary)", "description": "", "lat": 48.733788, "lng": -122.487579},
   {"type": "ada_route", "title": "Accessible Route (Edens to VU)", "description": "", "lat": 48.738674, "lng": -122.485168},
-  {"type": "ada_route", "title": "Accessible Route (near for Handel", "description": "", "lat": 48.738415, "lng": -122.486717},
+  {"type": "ada_route", "title": "Accessible Route (near Handel)", "description": "", "lat": 48.738415, "lng": -122.486717},
   {"type": "ada_route", "title": "Accessible Route (High Street Hall 2)", "description": "", "lat": 48.737568, "lng": -122.487457},
   {"type": "ada_route", "title": "Accessible Route (VU & Outdoor Center)", "description": "", "lat": 48.739254, "lng": -122.486443},
   {"type": "ada_route", "title": "Accessible Route (Old Main Lawn-2)", "description": "", "lat": 48.738762, "lng": -122.485039},
@@ -180,7 +180,6 @@ const ACCESSIBILITY_FEATURES = [
   {"type": "ada_route", "title": "Accessible Route (Art Annex)", "description": "", "lat": 48.735733, "lng": -122.485184},
   {"type": "ada_route", "title": "Accessible Route (by Ross)", "description": "", "lat": 48.734894, "lng": -122.485168},
   {"type": "ada_route", "title": "Accessible Route (by greenhouse)", "description": "", "lat": 48.73418, "lng": -122.485168},
-  {"type": "ada_route", "title": "40% Opacity", "description": "", "lat": 48.732925, "lng": -122.481209},
   {"type": "ada_route", "title": "Take the doors through SMATE and take elevator to top floor", "description": "", "lat": 48.735352, "lng": -122.487007},
   {"type": "ada_route", "title": "Accessible Route (Smate to parking)", "description": "", "lat": 48.735058, "lng": -122.48748},
   {"type": "ada_route", "title": "Accessible Route (PH to entrance)", "description": "", "lat": 48.733353, "lng": -122.486748},
@@ -201,8 +200,8 @@ const ACCESSIBILITY_FEATURES = [
   {"type": "ada_route", "title": "Accessible Route (BI)", "description": "", "lat": 48.734177, "lng": -122.486076},
   {"type": "ada_route", "title": "Accessible Route (Into Carver)", "description": "", "lat": 48.735634, "lng": -122.487122},
   {"type": "ada_route", "title": "Accessible Entrance (Behind FI)", "description": "", "lat": 48.735233, "lng": -122.485161},
-  {"type": "ada_route", "title": "Take the doors through ES and take the elevator to the ( ) floor", "description": "", "lat": 48.733498, "lng": -122.485878},
-  {"type": "ada_route", "title": "Take the doors through Parks Hall and take the elevator to ( ) floor", "description": "", "lat": 48.73354, "lng": -122.48674},
+  {"type": "ada_route", "title": "Take the doors through Environmental Studies and take the elevator", "description": "", "lat": 48.733498, "lng": -122.485878},
+  {"type": "ada_route", "title": "Take the doors through Parks Hall and take the elevator", "description": "", "lat": 48.73354, "lng": -122.48674},
   {"type": "ada_route", "title": "Accessible Route - through SMATE", "description": "", "lat": 48.735226, "lng": -122.487228},
   {"type": "ada_route", "title": "Accessible Route (Through SMATE)", "description": "", "lat": 48.735279, "lng": -122.487053},
   {"type": "ada_route", "title": "Accessible Entrance (Into Arts)", "description": "", "lat": 48.735554, "lng": -122.485718},
@@ -313,5 +312,34 @@ const ACCESSIBILITY_FEATURES = [
   {"type": "accessible_restroom", "title": "Gender Neutral Restroom \u2013 Ridgeway Commons", "description": "Located on RC-114A", "lat": 48.73473, "lng": -122.489609},
   {"type": "accessible_restroom", "title": "Gender Neutral Restroom \u2013 Old Main Building", "description": "OM-100A, OM-100B & OM-567 are ADA accessible. Located on OM-100A, OM-100B & OM-567, and inside suites 200, 300, 330 & 400", "lat": 48.737701, "lng": -122.484413},
   {"type": "accessible_restroom", "title": "Gender Neutral Restroom \u2013 Physical Plant", "description": "Accessible, Gender Neutral restroom located on the 1st floor (limited access). Located on PP-214", "lat": 48.724522, "lng": -122.483536},
-  {"type": "accessible_restroom", "title": "Gender Neutral Restroom \u2013 Alma Clark Glass Hall", "description": "CG-169, CG-445 & CG-447 are ADA accessible. Located on CG-168, CG-169, CG-445 & CG-447", "lat": 48.736496, "lng": -122.488152}
+  {"type": "accessible_restroom", "title": "Gender Neutral Restroom \u2013 Alma Clark Glass Hall", "description": "CG-169, CG-445 & CG-447 are ADA accessible. Located on CG-168, CG-169, CG-445 & CG-447", "lat": 48.736496, "lng": -122.488152},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Alumni House", "description": "Located in AL-105", "lat": 48.740807, "lng": -122.482796},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Canada House", "description": "Located in CA-204", "lat": 48.737991, "lng": -122.487938},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Canada House", "description": "Located in CA-105", "lat": 48.737991, "lng": -122.487938},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Delta", "description": "Restrooms are available for Residents and Guests only. This is located in room a room in the building.", "lat": 48.734154, "lng": -122.488815},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Nash Hall", "description": "Restrooms are available for Residents / Guests only. Located on Basement and 1st Floor", "lat": 48.740154, "lng": -122.484032},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Mathes Hall", "description": "Restrooms are available for Residents / Guests only. Located on MA-128A & MA-128B", "lat": 48.740013, "lng": -122.48455},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Higginson Hall", "description": "Restrooms are available for Residents / Guests only. Located on HG-172", "lat": 48.739712, "lng": -122.48349},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 5 (FX05)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729244, "lng": -122.485588},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Edens Hall", "description": "Restrooms are available for Residents / Guests only. Located on EH-212A", "lat": 48.739021, "lng": -122.483459},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Birnam Wood Lounge", "description": "Restrooms are available for Residents / Guests only. Located on BC-104 & BC-105", "lat": 48.730789, "lng": -122.478592},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Art Annex", "description": "Located on AA-226", "lat": 48.735889, "lng": -122.485161},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Steam Plant Building", "description": "Restrooms are limited access. Located on SP-205", "lat": 48.735016, "lng": -122.484802},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ross Engineering Technology Building", "description": "Located Inside suite ET-204", "lat": 48.734501, "lng": -122.485565},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Sigma", "description": "Restrooms are available for Residents / Guests only. Located on 2nd Floor", "lat": 48.735107, "lng": -122.488373},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Omega", "description": "Restrooms are available for Residents / Guests only. Located on 2nd Floor", "lat": 48.734509, "lng": -122.488464},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Alpha", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.734585, "lng": -122.488937},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Kappa", "description": "Restrooms are available for Residents / Guests only. Located on 1st & 2nd Floors", "lat": 48.733971, "lng": -122.490173},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Gamma", "description": "Restrooms are available for Residents / Guests only. Located on Stack 3, Floor 2", "lat": 48.733067, "lng": -122.489899},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 1 (FX01)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729977, "lng": -122.485527},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 3 (FX03)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729614, "lng": -122.485497},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 4 (FX04)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729473, "lng": -122.485634},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 7 (FX07)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.728893, "lng": -122.485573},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 8 (FX08)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.728809, "lng": -122.485863},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 9 (FX09)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729031, "lng": -122.486015},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Buchanan Towers", "description": "Restrooms are available for Residents / Guests only. Located on BR-351 & BT-352", "lat": 48.726875, "lng": -122.487221},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Ridgeway Beta", "description": "Restrooms are available for Residents / Guests only. Located on Stack 8, Floor 2", "lat": 48.733681, "lng": -122.489143},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 2 (FX02)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729782, "lng": -122.485535},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 6 (FX06)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.729061, "lng": -122.485435},
+  {"type": "gender_neutral_restroom", "title": "Gender Neutral Restroom – Fairhaven Stack 10 (FX10)", "description": "Restrooms are available for Residents / Guests only. Located on 1st Floor", "lat": 48.72905, "lng": -122.486252}
 ];

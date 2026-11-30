@@ -33,3 +33,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.key === "Escape") closeMenu();
     });
 });
+
+// "More" menu (desktop): close when clicking elsewhere or pressing Escape
+document.addEventListener("click", e => {
+    const more = document.getElementById("nav-more");
+    if (more && more.open && !more.contains(e.target)) more.open = false;
+});
+document.addEventListener("keydown", e => {
+    const more = document.getElementById("nav-more");
+    if (e.key === "Escape" && more && more.open) { more.open = false; const s = more.querySelector("summary"); if (s) s.focus(); }
+});
