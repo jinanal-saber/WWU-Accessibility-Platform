@@ -307,6 +307,7 @@ function initReportPageMap() {
         minZoom: 15,
         center: WWU_CAMPUS_CENTER,
         mapTypeId: google.maps.MapTypeId.SATELLITE, // matches map.html: no Google text, labels drawn by map-labels.js
+        gestureHandling: "greedy", // one finger moves the map on phones (default needs two when the page scrolls)
         mapTypeControl: false,
         tilt: 0,
         disableDefaultUI: false,
